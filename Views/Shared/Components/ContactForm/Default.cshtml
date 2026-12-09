@@ -1,0 +1,25 @@
+﻿@model MiniCms.Entities.ContactForm.ContactFormEntity
+
+<section class="widget contact-form-widget">
+    <h2 class="h4">@Model.Title</h2>
+
+    <form class="contact-form" asp-controller="Contact" asp-action="Send" method="post">
+        <div class="mb-3">
+            <label for="contactName" class="form-label">Name</label>
+            <input id="contactName" name="Name" type="text" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="contactEmail" class="form-label">Email</label>
+            <input id="contactEmail" name="Email" type="email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="contactMessage" class="form-label">Message</label>
+            <textarea id="contactMessage" name="Message" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">@Model.ButtonText</button>
+        <p class="contact-result mt-3 mb-0" role="status"></p>
+    </form>
+</section>

@@ -1,10 +1,14 @@
-﻿@using MiniCms.Entities.NewsList
+﻿@using MiniCms.Entities.ContactForm
+@using MiniCms.Entities.NewsList
 @using MiniCms.Infrastructure
 @{
     ViewData["Title"] = "Home";
 
     var newsListEntity = new NewsListEntity { Title = "Latest News", Count = 3 };
     var newsListContext = new ViewComponentContext<NewsListEntity>(newsListEntity);
+
+    var contactFormEntity = new ContactFormEntity { Title = "Contact Us", ButtonText = "Send" };
+    var contactFormContext = new ViewComponentContext<ContactFormEntity>(contactFormEntity);
 }
 
 <h1 class="mb-4">MiniCms</h1>
@@ -15,3 +19,8 @@
 }
 
 @await Component.InvokeAsync("NewsList", new { context = newsListContext })
+@await Component.InvokeAsync("ContactForm", new { context = contactFormContext })
+
+@section Scripts {
+    <script src="~/js/contact-form.js" asp-append-version="true"></script>
+}
