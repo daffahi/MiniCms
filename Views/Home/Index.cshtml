@@ -1,8 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using MiniCms.Entities.NewsList
+@using MiniCms.Infrastructure
+@{
+    ViewData["Title"] = "Home";
+
+    var newsListEntity = new NewsListEntity { Title = "Latest News", Count = 3 };
+    var newsListContext = new ViewComponentContext<NewsListEntity>(newsListEntity);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="mb-4">MiniCms</h1>
+
+@await Component.InvokeAsync("NewsList", new { context = newsListContext })
