@@ -9,4 +9,9 @@
 
 <h1 class="mb-4">MiniCms</h1>
 
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
 @await Component.InvokeAsync("NewsList", new { context = newsListContext })
